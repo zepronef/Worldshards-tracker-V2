@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldShards Farm Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-title-section">
+                    <h1 class="header-title" data-lang="title">WorldShards Farm Tracker</h1>
+                    <div class="header-subtitle">Farming Session Tracker</div>
+                </div>
+                <div class="header-controls">
+                    <select id="languageSelector" class="language-selector">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Session Entry Form -->
+            <section class="session-form-section">
+                <div class="gaming-card">
+                    <div class="card-header">
+                        <h2 data-lang="addSession">Ajouter une session</h2>
+                    </div>
+                    <div class="card-content">
+                        <form id="sessionForm" class="session-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="playerName" data-lang="playerName">Nom du joueur</label>
+                                    <input type="text" id="playerName" class="form-control gaming-input" list="playerList" required>
+                                    <datalist id="playerList"></datalist>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mapSize" data-lang="mapSize">Taille de la map</label>
+                                    <select id="mapSize" class="form-control gaming-select" required>
+                                        <option value="" data-lang="selectMapSize">Sélectionner...</option>
+                                        <option value="Petite">Petite</option>
+                                        <option value="Moyenne">Moyenne</option>
+                                        <option value="Grande">Grande</option>
+                                        <option value="Très Grande">Très Grande</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="luck" data-lang="luck">Luck</label>
+                                    <input type="number" id="luck" class="form-control gaming-input" min="10" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="charges" data-lang="charges">Charges utilisées</label>
+                                    <input type="number" id="charges" class="form-control gaming-input" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="tokens" data-lang="tokens">Tokens obtenus</label>
+                                    <input type="number" id="tokens" class="form-control gaming-input" min="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn gaming-btn-primary" data-lang="submit">Ajouter</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Player Filter -->
+            <section class="filter-section">
+                <div class="gaming-card">
+                    <div class="card-content">
+                        <div class="filter-controls">
+                            <div class="filter-group">
+                                <label class="form-label" for="playerFilter">Filtrer par joueur:</label>
+                                <select id="playerFilter" class="form-control gaming-select">
+                                    <option value="" data-lang="allPlayers">Tous les joueurs</option>
+                                </select>
+                            </div>
+                            <button id="exportBtn" class="btn gaming-btn-secondary" data-lang="export">Exporter CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Panel -->
+            <section class="statistics-section">
+                <div class="section-title">
+                    <h2 data-lang="statistics">Statistiques</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalSessions">0</div>
+                            <div class="stat-label" data-lang="totalSessions">Total sessions</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalCharges">0</div>
+                            <div class="stat-label" data-lang="totalCharges">Total charges</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔮</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalTokens">0</div>
+                            <div class="stat-label" data-lang="totalTokens">Total tokens</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🍀</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="averageLuck">0</div>
+                            <div class="stat-label" data-lang="averageLuck">Luck moyenne</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="tokensPerCharge">0</div>
+                            <div class="stat-label" data-lang="averageTokensPerCharge">Tokens par charge</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="luckRange">0</div>
+                            <div class="stat-label">Min - Max Luck</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Size Comparison Chart integrated in statistics -->
+                <div class="chart-section">
+                    <div class="gaming-card">
+                        <div class="card-header">
+                            <h3 data-lang="mapSizeComparison">Comparaison par Taille</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="mapSizeComparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session History -->
+            <section class="history-section">
+                <div class="gaming-card">
+                    <div class="card-header">
+                        <h3 data-lang="sessionHistory">Historique des sessions</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="session-table">
+                                <thead>
+                                    <tr>
+                                        <th data-lang="date">Date</th>
+                                        <th data-lang="playerName">Joueur</th>
+                                        <th data-lang="mapSize">Taille</th>
+                                        <th data-lang="luck">Luck</th>
+                                        <th data-lang="charges">Charges</th>
+                                        <th data-lang="tokens">Tokens</th>
+                                        <th data-lang="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sessionsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success/Error Messages -->
+        <div id="messageContainer" class="message-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
